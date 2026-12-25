@@ -3,83 +3,423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>髮品品牌洗護染燙比價總表</title>
+  <title>髮生好室 Good Hair Day｜髮品選品・定價與比價總表（2026-12-25 完整版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       Japandi / Minimalist Design Tokens
+       米白底色 #f6f4ef / 卡片白底 #ffffff / 深森綠 #3d4f46 / 暖金棕 #a67c52
+       ===================================================================== */
     :root {
       --bg: #f6f4ef;
       --card: #ffffff;
+      --soft: #faf8f4;
       --text: #222220;
       --muted: #66645e;
       --line: #e4e0d8;
-      --sticky-bg: #faf8f4;
+      --accent: #3d4f46;
+      --accent-dark: #2c3a33;
+      --accent-soft: #e8eeea;
+      --gold: #a67c52;
+      --gold-soft: #f5efe6;
+      --green: #2f6b4f;
+      --green-soft: #e6f2ec;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(34, 34, 32, 0.04);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Header */
     header {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 16px 12px 6px;
+      padding: 28px 16px 14px;
     }
-    h1 { margin: 0 0 4px; font-size: 1.2rem; }
-    .meta { color: var(--muted); font-size: 0.8rem; }
-    .controls {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 8px 12px 10px;
-      display: flex;
-      gap: 8px;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
     }
-    input, select {
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--card);
-      color: var(--text);
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.48rem;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--accent-dark);
+    }
+    .meta {
+      color: var(--muted);
       font-size: 0.88rem;
     }
-    input { flex: 1; min-width: 0; }
-    select { flex: 0 0 auto; }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 12px 32px;
-      display: grid;
-      gap: 12px;
+
+    /* Sticky Quick-Jump Pill Bar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .panel {
+    .nav-pills {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .pill-link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .pill-link:hover,
+    .pill-link.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    section.block {
+      scroll-margin-top: 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 2px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-heading span.sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
-    .panel-title {
-      padding: 9px 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
+    .card-header {
+      padding: 13px 16px;
       border-bottom: 1px solid var(--line);
-      background: var(--sticky-bg);
+      background: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    /* 核心修正：取消橫向捲軸與 sticky，直接依比例 4:6（左40%：右60%）塞滿手機螢幕 */
+    .card-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent-dark);
+    }
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .card-body {
+      padding: 16px;
+    }
+
+    /* Hero Banner */
+    .hero-box {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-box .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: #d6e2dc;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .hero-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      line-height: 1.4;
+    }
+    .hero-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #eef3f0;
+      line-height: 1.65;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .val { font-size: 1.04rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .kpi .note { font-size: 0.76rem; color: var(--gold); margin-top: 3px; font-weight: 500; }
+
+    /* Grid Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Strategy & Pillar Boxes */
+    .strat-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background: var(--soft);
+    }
+    .strat-box.white {
+      background: var(--card);
+    }
+    .strat-box.top-green { border-top: 4px solid var(--green); }
+    .strat-box.top-gold  { border-top: 4px solid var(--gold); }
+    .strat-box.top-accent { border-top: 4px solid var(--accent); }
+    .strat-box h3, .strat-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .strat-box p {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .strat-box p:last-child { margin-bottom: 0; }
+    .strat-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+    }
+    .strat-box li { margin-bottom: 6px; }
+    .strat-box li:last-child { margin-bottom: 0; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Callout Insight List */
+    .insight-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .insight-item {
+      background: var(--soft);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.85rem;
+    }
+    .insight-item strong { color: var(--accent-dark); }
+
+    /* Bar Charts */
+    .charts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chart-group {
+      display: grid;
+      gap: 11px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 10px;
+      align-items: center;
+    }
+    .bar-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .bar-value {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-track {
+      grid-column: 1 / -1;
+      height: 10px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.gold  { background: var(--gold); }
+    .bar-fill.muted { background: #9aa09a; }
+
+    /* Tables (Mobile-friendly fixed layout, no horizontal scroll) */
     table {
       width: 100%;
       table-layout: fixed;
       border-collapse: collapse;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
+    @media (min-width: 720px) {
+      table { font-size: 0.88rem; }
+    }
+
+    /* 4-col 3-way positioning */
+    col.cmp4-dim { width: 18%; }
+    col.cmp4-r2  { width: 26%; }
+    col.cmp4-aco { width: 28%; }
+    col.cmp4-us  { width: 28%; }
+
+    /* 5-col S/M/L Pricing (exact requested 30/16/16/16/22) */
+    col.len-item { width: 30%; }
+    col.len-s    { width: 16%; }
+    col.len-m    { width: 16%; }
+    col.len-l    { width: 16%; }
+    col.len-prod { width: 22%; }
+
+    /* 4-col Gray Hair Special Table */
+    col.gray-item  { width: 34%; }
+    col.gray-price { width: 22%; }
+    col.gray-prod  { width: 28%; }
+    col.gray-cost  { width: 16%; }
+
+    /* 4-col Detail Comparison Table (exact requested 4:6 -> 40/18/22/20) */
     col.c-name  { width: 40%; }
     col.c-spec  { width: 18%; }
     col.c-price { width: 22%; }
     col.c-unit  { width: 20%; }
 
     th, td {
-      padding: 8px 6px;
+      padding: 9px 7px;
       border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
@@ -87,172 +427,991 @@
       word-break: break-word;
       overflow-wrap: anywhere;
     }
+    @media (min-width: 720px) {
+      th, td { padding: 11px 14px; }
+    }
     th {
-      background: var(--sticky-bg);
+      background: var(--soft);
       font-weight: 600;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+    }
+    @media (min-width: 720px) {
+      th { font-size: 0.82rem; }
     }
     tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fcfbf8; }
 
-    .cards {
+    .highlight { color: var(--green); font-weight: 700; }
+    .gold-text { color: var(--gold); font-weight: 700; }
+    .muted-sm  { color: var(--muted); font-size: 0.76rem; }
+
+    /* Pricing Note Bar */
+    .note-bar {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid #eadbc8;
+      font-size: 0.83rem;
+      color: #5c462f;
+    }
+
+    /* Interactive Margin Calculator */
+    .calc-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 10px 12px;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      min-width: 0;
     }
-    .stat {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px;
-      background: var(--sticky-bg);
-    }
-    .stat .k { font-size: 0.72rem; color: var(--muted); }
-    .stat .v { font-weight: 700; margin-top: 2px; font-size: 0.82rem; }
-    .stat .s { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
     @media (min-width: 720px) {
-      table { font-size: 0.9rem; }
-      th, td { padding: 10px 12px; }
-      th { font-size: 0.85rem; }
-      .cards { grid-template-columns: repeat(4, 1fr); }
+      .calc-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .calc-field:last-child { margin-bottom: 0; }
+    .calc-field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .calc-field input:focus,
+    .calc-field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(61, 79, 70, 0.14);
+    }
+    .calc-result {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .calc-result .big {
+      font-size: 1.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .calc-result .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Category Tabs inside Table Section */
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .controls input[type="search"] {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .controls input[type="search"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(61, 79, 70, 0.14);
+    }
+    .result-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>髮品品牌洗護染燙比價總表</h1>
-    <div class="meta">2026-12-17 匯總（含 12-25 補充）｜NT$</div>
+    <div class="badge"><span class="dot"></span> 2026-12-25 完整版｜內部選品與定價討論板</div>
+    <h1>髮生好室 Good Hair Day：髮品選品・定價與比價總表</h1>
+    <div class="meta">北歐日系慢活預約制沙龍｜金額單位：NT$｜整合品牌定位、全齡雙軌客群、成本圖表、三段式定價、白髮專案與全品項明細</div>
   </header>
 
-  <div class="controls">
-    <input id="q" type="search" placeholder="搜尋品牌或品項..." />
-    <select id="cat">
-      <option value="all">全部</option>
-      <option value="wash-bulk">洗・大包裝</option>
-      <option value="wash-retail">洗・零售</option>
-      <option value="care-bulk">護・大包裝</option>
-      <option value="dye">染・染膏</option>
-      <option value="perm">燙・藥水</option>
-    </select>
-  </div>
+  <!-- 頂部置頂快速跳轉列 -->
+  <nav class="nav-wrap" aria-label="快速跳轉選單">
+    <div class="nav-pills">
+      <a class="pill-link active" href="#sec-1">1. 定位與全齡雙軌</a>
+      <a class="pill-link" href="#sec-2">2. 市場與成本對比</a>
+      <a class="pill-link" href="#sec-3">3. 定價・白髮・試算</a>
+      <a class="pill-link" href="#sec-4">4. 完整比價總表</a>
+    </div>
+  </nav>
 
   <main>
-    <section class="panel">
-      <div class="panel-title">各品類成本最低摘要</div>
-      <div class="cards">
-        <div class="stat"><div class="k">店內洗髮</div><div class="v">威傑士 0.13–0.15/ml</div><div class="s">次低：Napla 0.38</div></div>
-        <div class="stat"><div class="k">店內護髮</div><div class="v">Napla CMC 0.53/ml</div><div class="s">次低：CMC 1kg 0.64</div></div>
-        <div class="stat"><div class="k">染膏</div><div class="v">Napla 實萃 155/80g</div><div class="s">1.94/g</div></div>
-        <div class="stat"><div class="k">燙藥水</div><div class="v">Cloud M 0.28/ml</div><div class="s">確認最低：歐式特 0.45</div></div>
+    <!-- =================================================================
+         區塊 1：沙龍品牌定位與全齡雙軌策略
+         ================================================================= -->
+    <section class="block" id="sec-1">
+      <div class="section-heading">
+        <h2><span class="sec-num">1</span> 沙龍品牌定位與全齡雙軌策略</h2>
+        <span class="sub">30 年資深主理人優勢 × 近距競品錯位分析</span>
+      </div>
+
+      <!-- 4 張重點 KPI 卡片 -->
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">洗髮零售指名王</div>
+          <div class="val">哥德式 Milbon</div>
+          <div class="note">市場認知度最高・免教育</div>
+        </div>
+        <div class="kpi">
+          <div class="label">香味轉換黑馬</div>
+          <div class="val">soüflé 抒馥</div>
+          <div class="note">50% 毛利・試聞轉單強</div>
+        </div>
+        <div class="kpi">
+          <div class="label">高階護髮指標</div>
+          <div class="val">京喚羽 / 哥德式</div>
+          <div class="note">拉升客單價最強組合</div>
+        </div>
+        <div class="kpi">
+          <div class="label">低成本染膏主力</div>
+          <div class="val">Napla 實萃染</div>
+          <div class="note">155 元 / 80g (1.94/g)</div>
+        </div>
+      </div>
+
+      <div class="hero-box">
+        <div class="eyebrow">BRAND POSITIONING｜核心定位</div>
+        <h3>北歐日系慢活質感預約制沙龍（Boutique Japandi Hair Atelier）</h3>
+        <p>
+          不跟連鎖體系拼翻桌率與低價戰，而是將<strong>「30 年資深主理人的穩定精準手藝」</strong>結合<strong>「安靜無壓迫感的空間與香氛洗護體驗」</strong>，服務從年輕質感客到中高齡白髮養護客的全齡客群，建立高信任與高回訪率的穩定經營模式。
+        </p>
+      </div>
+
+      <!-- 三方競品定位對照表 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">三方競品定位對照表</div>
+          <div class="card-sub">參考商圈行情但不跟價，堅守自家慢活定位</div>
+        </div>
+        <table>
+          <colgroup>
+            <col class="cmp4-dim" />
+            <col class="cmp4-r2" />
+            <col class="cmp4-aco" />
+            <col class="cmp4-us" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>ROUND²（連鎖體系）</th>
+              <th>A-CO Hair Design（500m 近距）</th>
+              <th>髮生好室 Good Hair Day</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>據點／評價</strong></td>
+              <td>南台灣多店連鎖體系、品牌能見度高</td>
+              <td>高雄市左營區文自路 230 號<br><span class="muted-sm">4.9 分 / 454 則評論｜週一公休</span></td>
+              <td class="highlight">左營生活圈・預約制慢活沙龍<br><span class="muted-sm">30 年資深主理人一對一全責制</span></td>
+            </tr>
+            <tr>
+              <td><strong>核心客群</strong></td>
+              <td>跨區比價客、重視品牌與流行色系族群</td>
+              <td>文自路在地熟客、高評價依賴與週末客群</td>
+              <td class="highlight">重視質感安靜體驗與信任資深設計師的全齡客群</td>
+            </tr>
+            <tr>
+              <td><strong>營運與服務特色</strong></td>
+              <td>多段髮長價目、品項齊全、明確分級套餐導向</td>
+              <td>穩定營運時數、累積大量在地口碑與熟客</td>
+              <td class="highlight">30 年手藝把關、低刺激染護與香氛空間溫度、週一可彈性預約</td>
+            </tr>
+            <tr>
+              <td><strong>定價策略</strong></td>
+              <td>四段細分價目、套餐加購導向</td>
+              <td>貼合在地市場帶穩健定價</td>
+              <td class="highlight">簡化為<strong>短／中／長髮三段式</strong>，不打價格戰，靠體驗與耗材控管賺毛利</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 全齡雙軌客群策略卡片（2 欄） -->
+      <div class="grid-2">
+        <div class="strat-box white top-accent">
+          <h3>年輕／中壯年客群（25–45 歲） <span class="tag accent">高客單</span></h3>
+          <ul>
+            <li><strong>核心需求：</strong>日系霧感染、縮毛矯正、香氛舒壓洗護、免硬推銷的安靜空間。</li>
+            <li><strong>建議客單：</strong><strong>$2,800 – $4,000</strong>（以染／燙＋護髮套裝為主）。</li>
+            <li><strong>回訪週期：</strong>每 <strong>2 – 3 個月</strong> 一次。</li>
+            <li><strong>轉換關鍵：</strong>用 soüflé 香氛試洗與哥德式／Napla 質感色卡建立口碑與店販回購。</li>
+          </ul>
+        </div>
+        <div class="strat-box white top-gold">
+          <h3>中高齡白髮客群（45–70+ 歲） <span class="tag gold">核心現金牛</span></h3>
+          <ul>
+            <li><strong>核心需求：</strong>高頻髮根補染、低刺激頭皮隔離、自然不死黑、髮根蓬鬆燙。</li>
+            <li><strong>建議客單：</strong><strong>$1,500 – $2,800</strong>（穩健高毛利）。</li>
+            <li><strong>回訪週期：</strong>每 <strong>3 – 5 週</strong> 固定回訪（最穩定的訂閱制現金流）。</li>
+            <li><strong>技術護城河：</strong>30 年資深經驗精準掌握白髮比例與細軟髮分區蓬鬆，忠誠度極高。</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="panel" data-cat="wash-bulk">
-      <div class="panel-title">一、洗 — 店內大包裝</div>
-      <table>
-        <colgroup><col class="c-name" /><col class="c-spec" /><col class="c-price" /><col class="c-unit" /></colgroup>
-        <thead><tr><th>品牌／產品</th><th>規格</th><th>進價</th><th>$/ml</th></tr></thead>
-        <tbody>
-          <tr><td>威傑士 業務用洗髮精（靜野/茶序）</td><td>2000ml</td><td>300 (7送1)</td><td>0.15 (約0.13)</td></tr>
-          <tr><td>威傑士 業務用洗髮精（沁序涼感）</td><td>2000ml</td><td>340–360</td><td>0.17–0.18</td></tr>
-          <tr><td>威傑士 1號/2號 洗髮精</td><td>1100ml</td><td>380</td><td>0.35</td></tr>
-          <tr><td>Napla 深層淨化補充包</td><td>4000ml</td><td>1,500</td><td>0.38</td></tr>
-          <tr><td>Napla 純淨頭皮洗髮精</td><td>4L</td><td>1,600</td><td>0.40</td></tr>
-          <tr><td>Napla 深層淨化洗髮精</td><td>1000ml</td><td>420</td><td>0.42</td></tr>
-          <tr><td>soüflé 職業用髮浴</td><td>1L / 4L</td><td>750 / 3,000</td><td>0.75</td></tr>
-          <tr><td>哥德式 Jemile Fran</td><td>2500ml</td><td>沙龍 2,100</td><td>0.84</td></tr>
-          <tr><td>哥德式 GL／恆羽</td><td>1800ml</td><td>沙龍 1,700</td><td>0.94</td></tr>
-          <tr><td>肯威 KEUNE 洗髮精</td><td>1000ml</td><td>1,200–1,300</td><td>1.20–1.30</td></tr>
-          <tr><td>哥德式 PJOLI</td><td>1000ml</td><td>沙龍 1,600–1,700</td><td>1.60–1.70</td></tr>
-        </tbody>
-      </table>
+    <!-- =================================================================
+         區塊 2：市場受歡迎度與單位成本對比
+         ================================================================= -->
+    <section class="block" id="sec-2">
+      <div class="section-heading">
+        <h2><span class="sec-num">2</span> 市場受歡迎度與單位成本對比</h2>
+        <span class="sub">消費者接受度評估 × 3 組單位成本視覺化圖表</span>
+      </div>
+
+      <!-- 洗/護/染/燙 市場接受度卡片 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">洗／護／染／燙：市場接受度與特色品牌重點</div>
+          <div class="card-sub">兼顧台灣消費者指名度與現場毛利</div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="strat-box">
+              <h3>洗髮（居家與體驗） <span class="tag">高回購</span></h3>
+              <ul>
+                <li><strong>哥德式 Milbon：</strong>市占與點名率冠軍，顧客最熟悉，幾乎免額外教育。</li>
+                <li><strong>Napla 那普拉：</strong>日系質感代表，成分溫和、4L 大包裝成本親民。</li>
+                <li><strong>soüflé 抒馥：</strong>香調極具記憶點（青柚/森林/橙粹），50% 毛利、現場試洗轉單率高。</li>
+              </ul>
+            </div>
+            <div class="strat-box">
+              <h3>護髮（沙龍療程） <span class="tag gold">高客單</span></h3>
+              <ul>
+                <li><strong>京喚羽 TOKIO：</strong>台灣高端結構護髮指名王，拉高客單上限最強（待補報價）。</li>
+                <li><strong>哥德式 Milbon：</strong>柔漾／恆羽／MyForce 體系最完整，顧客回購極穩。</li>
+                <li><strong>Napla 那普拉：</strong>iM 上質修護與 N.織鏈鍵重塑，CP 值與毛利兼具。</li>
+              </ul>
+            </div>
+            <div class="strat-box">
+              <h3>染髮（染膏系統） <span class="tag">主力現金流</span></h3>
+              <ul>
+                <li><strong>哥德式 ORDEVE：</strong>日系霧感與透明感標竿，Addicthy／晶采口碑極佳。</li>
+                <li><strong>Napla（實萃／幻鏡）：</strong>草本低刺激、低異味，<strong>非常適合高頻補白髮</strong>且進價最低。</li>
+                <li><strong>萊肯 LAKMÉ：</strong>歐系高顯色，特殊色與漂後煥色洗護在漂髮族口碑強。</li>
+              </ul>
+            </div>
+            <div class="strat-box">
+              <h3>燙髮（藥水系統） <span class="tag accent">技術核心</span></h3>
+              <ul>
+                <li><strong>哥德式（水鑽光／水光燙）：</strong>軟化穩定、光澤彈性佳，品牌信任度最高。</li>
+                <li><strong>Napla（芙蘿拉／ut-et）：</strong>低異味溫和藥水，縮毛矯正與髮根蓬鬆首選。</li>
+                <li><strong>歐式特／DEMI：</strong>歐式特已確認進價最低（0.45/ml），適合健康髮走量控管成本。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 組 CSS 橫向長條圖 -->
+      <div class="charts-stack">
+        <!-- Chart 1 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">圖表 1：店內大包裝洗髮（NT$/ml）</div>
+            <div class="card-sub">長條越短代表成本越低、基礎洗毛利越高</div>
+          </div>
+          <div class="card-body chart-group">
+            <div class="bar-row">
+              <span class="bar-label">威傑士 業務用 2000ml（7送1 優惠後）</span>
+              <span class="bar-value highlight">0.13 – 0.15 /ml</span>
+              <div class="bar-track"><div class="bar-fill green" style="width: 9%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Napla 深層淨化補充包 4000ml</span>
+              <span class="bar-value">0.38 /ml</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 22%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Napla 純淨頭皮洗髮精 4L</span>
+              <span class="bar-value">0.40 /ml</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 24%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">soüflé 職業用髮浴 4L</span>
+              <span class="bar-value">0.75 /ml</span>
+              <div class="bar-track"><div class="bar-fill gold" style="width: 44%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">哥德式 Jemile Fran 2500ml</span>
+              <span class="bar-value">0.84 /ml</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 49%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">肯威 KEUNE 1000ml</span>
+              <span class="bar-value">1.20 – 1.30 /ml</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 76%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">哥德式 PJOLI 1000ml</span>
+              <span class="bar-value">1.60 – 1.70 /ml</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">圖表 2：染膏單位成本（NT$/g 或 ml）</div>
+            <div class="card-sub">中長髮單次用 120g 差距最高可達 130 元以上</div>
+          </div>
+          <div class="card-body chart-group">
+            <div class="bar-row">
+              <span class="bar-label">Napla 實萃（155元 / 80g）</span>
+              <span class="bar-value highlight">1.94 /g</span>
+              <div class="bar-track"><div class="bar-fill green" style="width: 63%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">威傑士 染膏（199元 / 100ml）</span>
+              <span class="bar-value">1.99 /ml</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Napla 幻鏡（175元 / 80g）</span>
+              <span class="bar-value">2.19 /g</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 71%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">哥德式 ORDEVE（195元 / 80g）</span>
+              <span class="bar-value">2.44 /g</span>
+              <div class="bar-track"><div class="bar-fill gold" style="width: 79%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">萊肯 Collage/Gloss（185元 / 60ml）</span>
+              <span class="bar-value">3.08 /ml</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 3 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">圖表 3：燙髮藥水一劑（NT$/ml 或 g）</div>
+            <div class="card-sub">Cloud M 與 DEMI 價格基準待最後確認</div>
+          </div>
+          <div class="card-body chart-group">
+            <div class="bar-row">
+              <span class="bar-label">Cloud M 溫塑一劑（暫算）</span>
+              <span class="bar-value">0.28 /ml</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 16%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">歐式特 溫塑一劑（已確認最低）</span>
+              <span class="bar-value highlight">0.45 /ml</span>
+              <div class="bar-track"><div class="bar-fill green" style="width: 26%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">DEMI 冷燙一劑（暫算）</span>
+              <span class="bar-value">0.50 /ml</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 29%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Napla 芙蘿拉花漾燙 400ml</span>
+              <span class="bar-value">0.88 /ml</span>
+              <div class="bar-track"><div class="bar-fill gold" style="width: 50%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">哥德式 閃亮／水鑽光 400g</span>
+              <span class="bar-value">1.25 /g</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 71%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">哥德式 韓國水光燙 400ml</span>
+              <span class="bar-value">1.50 – 1.75 /ml</span>
+              <div class="bar-track"><div class="bar-fill muted" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" data-cat="wash-retail">
-      <div class="panel-title">一、洗 — 零售小包裝</div>
-      <table>
-        <colgroup><col class="c-name" /><col class="c-spec" /><col class="c-price" /><col class="c-unit" /></colgroup>
-        <thead><tr><th>品牌／產品</th><th>規格</th><th>零售價</th><th>進價</th></tr></thead>
-        <tbody>
-          <tr><td>soüflé 髮浴（青柚/森林/橙粹）</td><td>100/500/980ml</td><td>320 / 1,200 / 1,800</td><td>160 / 600 / 900</td></tr>
-          <tr><td>Napla 柯雅 HB 洗髮精</td><td>300ml</td><td>880</td><td>440</td></tr>
-          <tr><td>Napla 炫彩洗髮精</td><td>320ml</td><td>920</td><td>460</td></tr>
-          <tr><td>萊肯 煥色洗</td><td>兩規格</td><td>—</td><td>490 / 1,100</td></tr>
-          <tr><td>哥德式 GL／Jemile Fran</td><td>500ml</td><td>1,700</td><td>沙龍 850</td></tr>
-          <tr><td>京喚羽 淨露</td><td>400ml</td><td>標 2,200–2,700</td><td>未確認</td></tr>
-        </tbody>
-      </table>
+    <!-- =================================================================
+         區塊 3：三段式定價建議、白髮專屬方案與毛利試算
+         ================================================================= -->
+    <section class="block" id="sec-3">
+      <div class="section-heading">
+        <h2><span class="sec-num">3</span> 三段式定價建議、白髮專屬方案與毛利試算</h2>
+        <span class="sub">清晰好懂不爭議 × 兼顧高頻白髮現金流</span>
+      </div>
+
+      <!-- 短/中/長髮 三段式定價表 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">「短髮／中髮／長髮」三段式定價表</div>
+          <div class="card-sub">table-layout: fixed 比例 30% / 16% / 16% / 16% / 22%</div>
+        </div>
+        <div class="card-body">
+          <table>
+            <colgroup>
+              <col class="len-item" />
+              <col class="len-s" />
+              <col class="len-m" />
+              <col class="len-l" />
+              <col class="len-prod" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>服務項目</th>
+                <th>短髮</th>
+                <th>中髮</th>
+                <th>長髮</th>
+                <th>對應核心產品</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>基礎洗髮</strong></td>
+                <td>$400</td>
+                <td>$400</td>
+                <td>$400</td>
+                <td class="muted-sm">威傑士業務用 + CMC潤護</td>
+              </tr>
+              <tr>
+                <td><strong>香氛／頭皮舒壓洗</strong></td>
+                <td>$750</td>
+                <td>$750</td>
+                <td>$750</td>
+                <td class="muted-sm">soüflé 髮浴 / Napla 頭皮</td>
+              </tr>
+              <tr>
+                <td><strong>單剪（含基礎洗）</strong></td>
+                <td>$800</td>
+                <td>$800</td>
+                <td>$800</td>
+                <td class="muted-sm">威傑士業務用 + 造型</td>
+              </tr>
+              <tr>
+                <td><strong>質感單色染</strong></td>
+                <td class="highlight">$2,000</td>
+                <td class="highlight">$2,400</td>
+                <td class="highlight">$2,800</td>
+                <td class="muted-sm">Napla 實萃 + 威傑士雙氧</td>
+              </tr>
+              <tr>
+                <td><strong>日系透明感／特調染</strong></td>
+                <td class="highlight">$2,400</td>
+                <td class="highlight">$2,800</td>
+                <td class="highlight">$3,200</td>
+                <td class="muted-sm">哥德式 ORDEVE / 幻鏡</td>
+              </tr>
+              <tr>
+                <td><strong>基礎溫塑／冷燙</strong></td>
+                <td class="highlight">$2,600</td>
+                <td class="highlight">$3,000</td>
+                <td class="highlight">$3,400</td>
+                <td class="muted-sm">歐式特溫塑 / DEMI 冷燙</td>
+              </tr>
+              <tr>
+                <td><strong>質感溫塑／縮毛矯正</strong></td>
+                <td class="highlight">$3,200</td>
+                <td class="highlight">$3,600</td>
+                <td class="highlight">$4,000</td>
+                <td class="muted-sm">Napla 芙蘿拉 / 水光燙</td>
+              </tr>
+              <tr>
+                <td><strong>日系三／四段護髮</strong></td>
+                <td>$1,400</td>
+                <td>$1,600</td>
+                <td>$1,800</td>
+                <td class="muted-sm">哥德式柔漾 / Napla iM</td>
+              </tr>
+              <tr>
+                <td><strong>頂級結構鏈鍵護髮</strong></td>
+                <td class="gold-text">$2,200</td>
+                <td class="gold-text">$2,500</td>
+                <td class="gold-text">$2,800</td>
+                <td class="muted-sm">Napla N.織 / 京喚羽</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="note-bar">
+            <strong>備註：</strong>短髮（耳下～下巴）、中髮（及肩～胸上）、長髮（胸下～腰間）；<strong>染＋護現折 $300</strong>，超長／極厚髮量酌收 <strong>$300–$500</strong>。
+          </div>
+        </div>
+      </div>
+
+      <!-- 中高齡白髮遮蓋與髮根蓬鬆燙專屬價目表 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">中高齡白髮遮蓋與髮根蓬鬆燙專屬價目表</div>
+          <div class="card-sub">每 3–5 週穩定回訪・高毛利訂閱制現金流</div>
+        </div>
+        <table>
+          <colgroup>
+            <col class="gray-item" />
+            <col class="gray-price" />
+            <col class="gray-prod" />
+            <col class="gray-cost" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>專屬服務項目</th>
+              <th>建議定價</th>
+              <th>核心產品配置</th>
+              <th>預估成本</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>髮根補染（白髮遮蓋・3cm內）</strong></td>
+              <td class="highlight">$1,300–$1,500</td>
+              <td class="muted-sm">Napla 實萃 + 威傑士雙氧 + 隔離</td>
+              <td>~$140</td>
+            </tr>
+            <tr>
+              <td><strong>白髮補染＋頭皮隔離＋基礎護</strong></td>
+              <td class="highlight">$1,800–$2,000</td>
+              <td class="muted-sm">Napla 實萃 + 柯雅 OG 隔離乳霜 + CMC 髮膜</td>
+              <td>~$190</td>
+            </tr>
+            <tr>
+              <td><strong>髮根蓬鬆燙／局部修飾燙</strong></td>
+              <td class="gold-text">$1,800–$2,400</td>
+              <td class="muted-sm">Napla 芙蘿拉低異味藥水</td>
+              <td>~$110</td>
+            </tr>
+            <tr>
+              <td><strong>頭皮抗老舒壓 SPA 洗</strong></td>
+              <td>$850–$1,000</td>
+              <td class="muted-sm">Napla 純淨頭皮 + soüflé 舒緩菁露</td>
+              <td>~$55</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 護髮療程與染燙搭配流程 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">護髮療程系統比較與染燙搭配流程</div>
+          <div class="card-sub">哥德式 Milbon ／ Napla 那普拉 ／ 京喚羽 TOKIO</div>
+        </div>
+        <div class="card-body">
+          <div class="grid-3" style="margin-bottom: 14px;">
+            <div class="strat-box">
+              <h4>哥德式 Milbon <span class="tag accent">回購穩</span></h4>
+              <p><strong>三／四段主力：</strong>新・柔漾／恆羽（單劑 600g 進 $800–$850，單次成本約 $180–$220）。</p>
+              <p><strong>染後加強：</strong>CRONNA 染後護（1/2 號各 $700、3 號 $150）；MyForce 5G／漂控。</p>
+            </div>
+            <div class="strat-box">
+              <h4>Napla 那普拉 <span class="tag">高 CP 值</span></h4>
+              <p><strong>三／四段主力：</strong>iM 上質修護法 Repair Method（基礎液0 $560、1劑 $760、2α/2β 補充 $900）。</p>
+              <p><strong>頂級結構：</strong>iM 鉑金 3+1 組合 $4,400；<strong>N.織鏈鍵重塑</strong> 1–4 劑組合 $8,800（單次約 $300–$350）。</p>
+            </div>
+            <div class="strat-box">
+              <h4>京喚羽 TOKIO <span class="tag gold">指名之王</span></h4>
+              <p><strong>頂級形象招牌：</strong>PSh+0+1+2+3+4 系統（<strong>待補報價</strong>），在高端市場指名度最強。</p>
+              <p><strong>建議節奏：</strong>初期若不想壓太多資金，可先用 Napla N.織 當頂級結構主力。</p>
+            </div>
+          </div>
+
+          <ul class="insight-list">
+            <li class="insight-item"><strong>染前／燙前：</strong>一般髮做頭皮隔離（柯雅 OG 乳霜／N.噴霧／哥德式防護噴霧）；漂髮或極受損髮先補基礎液或 CMC（Napla Repair Method 0 液／歐式特鏈鍵還原劑）。</li>
+            <li class="insight-item"><strong>染中／燙中：</strong>於染膏或藥水中加入鏈鍵保護，或於軟化後沖水階段補上中段護髮（如 N.織 1–2 劑），降低鹼性傷害與毛躁。</li>
+            <li class="insight-item"><strong>染後／燙後：</strong>沖淨後進行完整三／四段護髮（哥德式柔漾／Napla iM／CRONNA 鎖色），並推薦居家髮膜延續光澤。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 小型沙龍務實採購策略（2+1） -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">小型沙龍務實採購策略（2 家主力廠商 ＋ 1 家特色洗護）</div>
+          <div class="card-sub">降低 MOQ 門檻、運費、囤貨壓力與對帳成本</div>
+        </div>
+        <div class="card-body">
+          <div class="grid-3">
+            <div class="strat-box top-green">
+              <h4>方案 A：高毛利穩健型 <span class="tag">首推</span></h4>
+              <p><strong>主力① Napla：</strong>洗護 4L、實萃/幻鏡染、芙蘿拉燙、iM/N.織護髮（系統價即進價）。</p>
+              <p><strong>主力② 威傑士：</strong>業務用洗（0.13/ml）、雙氧 $250、藍漂 $600。</p>
+              <p><strong>特色 soüflé：</strong>青柚/森林/橙粹香調，負責體驗洗與店販轉單。</p>
+            </div>
+            <div class="strat-box top-gold">
+              <h4>方案 B：指名度優先型 <span class="tag gold">穩客</span></h4>
+              <p><strong>主力① 哥德式：</strong>全品項齊全，顧客認知度與信任度最高、最免教育。</p>
+              <p><strong>主力② Napla：</strong>補齊高 CP 值 4L 基礎洗護與低刺激白髮染膏，拉高整體毛利。</p>
+              <p><strong>特色 soüflé：</strong>做出與連鎖店的香氛差異化，提供 $1,200 親民入門零售。</p>
+            </div>
+            <div class="strat-box top-accent">
+              <h4>方案 C：極簡雙主力 <span class="tag accent">後期擴充</span></h4>
+              <p><strong>初期配置：</strong>只跟 <strong>Napla ＋ 哥德式</strong>（或威傑士）兩家叫貨，把庫存與對帳壓到最簡。</p>
+              <p><strong>穩定後擴充：</strong>依客群需求再補進 <strong>京喚羽</strong>（拉高頂級護髮上限）或 <strong>萊肯</strong>（特殊色/矯色）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動式毛利試算器 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">互動式毛利試算器</div>
+          <div class="card-sub">即時計算單次服務毛利金額、毛利率與材料成本佔比</div>
+        </div>
+        <div class="card-body">
+          <div class="calc-grid">
+            <div>
+              <div class="calc-field">
+                <label for="preset">快速預設項目</label>
+                <select id="preset">
+                  <option value="2400,263">質感單色染・中髮（$2,400 / 成本 $263）</option>
+                  <option value="2800,350">日系透明感染・中髮（$2,800 / 成本 $350）</option>
+                  <option value="1400,140">髮根補染・白髮遮蓋（$1,400 / 成本 $140）</option>
+                  <option value="1900,190">白髮補染＋隔離＋基礎護（$1,900 / 成本 $190）</option>
+                  <option value="1600,200">日系四段護髮・中髮（$1,600 / 成本 $200）</option>
+                  <option value="2500,330">頂級結構護髮・中髮（$2,500 / 成本 $330）</option>
+                  <option value="3000,120">基礎溫塑燙・中髮（$3,000 / 成本 $120）</option>
+                  <option value="3600,250">縮毛矯正・中髮（$3,600 / 成本 $250）</option>
+                  <option value="3700,463">套裝：染＋護現折（$3,700 / 成本 $463）</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="calc-price">服務定價 (NT$)</label>
+                <input id="calc-price" type="number" value="2400" min="0" step="50" />
+              </div>
+              <div class="calc-field">
+                <label for="calc-cost">材料成本 (NT$)</label>
+                <input id="calc-cost" type="number" value="263" min="0" step="10" />
+              </div>
+            </div>
+            <div class="calc-result">
+              <div>
+                <div style="font-size:0.82rem; opacity:0.85;">單次服務毛利（未扣人事與房租）</div>
+                <div class="big" id="res-profit">$2,137</div>
+              </div>
+              <div class="row"><span>毛利率</span><strong id="res-margin">89.0%</strong></div>
+              <div class="row"><span>材料成本佔比</span><strong id="res-ratio">11.0%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" data-cat="care-bulk">
-      <div class="panel-title">二、護 — 店內大包裝</div>
-      <table>
-        <colgroup><col class="c-name" /><col class="c-spec" /><col class="c-price" /><col class="c-unit" /></colgroup>
-        <thead><tr><th>品牌／產品</th><th>規格</th><th>進價</th><th>$/ml</th></tr></thead>
-        <tbody>
-          <tr><td>Napla CMC 護髮膜補充包</td><td>4000g</td><td>2,100</td><td>0.53</td></tr>
-          <tr><td>Napla CMC 柔潤髮膜</td><td>1000g</td><td>640</td><td>0.64</td></tr>
-          <tr><td>NUVAIR 晨語修護乳</td><td>4000ml</td><td>標 2,600</td><td>0.65</td></tr>
-          <tr><td>哥德式 Jemile Fran</td><td>2500g</td><td>沙龍 2,300</td><td>0.92</td></tr>
-          <tr><td>soüflé 護髮素補充包</td><td>1000ml</td><td>1,000</td><td>1.00</td></tr>
-          <tr><td>肯威 KEUNE 護髮素</td><td>1000ml</td><td>1,350–1,400</td><td>1.35–1.40</td></tr>
-        </tbody>
-      </table>
-    </section>
+    <!-- =================================================================
+         區塊 4：完整比價總表
+         ================================================================= -->
+    <section class="block" id="sec-4">
+      <div class="section-heading">
+        <h2><span class="sec-num">4</span> 完整比價總表</h2>
+        <span class="sub">分類頁籤＋即時搜尋｜手機友善 4:6 比例免左右滑動</span>
+      </div>
 
-    <section class="panel" data-cat="dye">
-      <div class="panel-title">三、染 — 染膏</div>
-      <table>
-        <colgroup><col class="c-name" /><col class="c-spec" /><col class="c-price" /><col class="c-unit" /></colgroup>
-        <thead><tr><th>品牌／產品</th><th>規格</th><th>進價</th><th>單位</th></tr></thead>
-        <tbody>
-          <tr><td>Napla NASEED 實萃染髮劑</td><td>80g</td><td>155</td><td>1.94/g</td></tr>
-          <tr><td>Napla N.REFLET 幻鏡染髮劑</td><td>80g</td><td>175</td><td>2.19/g</td></tr>
-          <tr><td>威傑士 染膏</td><td>100ml</td><td>199</td><td>1.99/ml</td></tr>
-          <tr><td>哥德式 ORDEVE 染膏</td><td>80g</td><td>沙龍 195</td><td>2.44/g</td></tr>
-          <tr><td>萊肯 Collage / Gloss</td><td>60ml</td><td>185</td><td>3.08/ml</td></tr>
-        </tbody>
-      </table>
-    </section>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">全品牌進價與單位成本明細</div>
+          <div class="card-sub">長品名自動換行（40% / 18% / 22% / 20%）</div>
+        </div>
+        <div class="card-body">
+          <!-- Horizontal Scrollable Category Tabs -->
+          <div class="cat-tabs" role="tablist" aria-label="髮品分類頁籤">
+            <button class="cat-tab-btn active" data-cat="all">全部</button>
+            <button class="cat-tab-btn" data-cat="wash">洗</button>
+            <button class="cat-tab-btn" data-cat="care">護</button>
+            <button class="cat-tab-btn" data-cat="dye">染</button>
+            <button class="cat-tab-btn" data-cat="perm">燙</button>
+            <button class="cat-tab-btn" data-cat="scalp">頭皮造型</button>
+          </div>
 
-    <section class="panel" data-cat="perm">
-      <div class="panel-title">四、燙 — 藥水</div>
-      <table>
-        <colgroup><col class="c-name" /><col class="c-spec" /><col class="c-price" /><col class="c-unit" /></colgroup>
-        <thead><tr><th>品牌／產品</th><th>規格</th><th>進價</th><th>$/ml</th></tr></thead>
-        <tbody>
-          <tr><td>Cloud M 溫塑燙一劑</td><td>1000ml</td><td>275</td><td>0.28</td></tr>
-          <tr><td>歐式特 溫塑一劑 N1/D1</td><td>1000ml</td><td>450</td><td>0.45</td></tr>
-          <tr><td>DEMI 冷燙一劑 T100/CT80</td><td>400ml</td><td>200</td><td>0.50</td></tr>
-          <tr><td>Napla 芙蘿拉花漾燙一劑</td><td>400ml</td><td>350</td><td>0.88</td></tr>
-          <tr><td>哥德式 閃亮/水鑽光溫塑</td><td>400g</td><td>沙龍 500</td><td>1.25</td></tr>
-        </tbody>
-      </table>
+          <div class="controls">
+            <input id="q" type="search" placeholder="搜尋品牌或品項（例：威傑士、Napla、soüflé、歐式特、NUVAIR）" />
+          </div>
+          <div class="result-count" id="result-count">目前顯示全部明細</div>
+
+          <table>
+            <colgroup>
+              <col class="c-name" />
+              <col class="c-spec" />
+              <col class="c-price" />
+              <col class="c-unit" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>品牌／產品</th>
+                <th>規格</th>
+                <th>價格</th>
+                <th>單位／備註</th>
+              </tr>
+            </thead>
+            <tbody id="detail-body">
+              <!-- 洗：店內大包裝 -->
+              <tr data-cat="wash"><td>威傑士 業務用洗髮精（靜野/茶序）</td><td>2000ml</td><td>進 300 (7送1)</td><td class="highlight">0.13–0.15/ml</td></tr>
+              <tr data-cat="wash"><td>威傑士 業務用洗髮精（沁序涼感）</td><td>2000ml</td><td>進 340–360</td><td>0.17–0.18/ml</td></tr>
+              <tr data-cat="wash"><td>威傑士 1號深層活效／2號毛髮強化</td><td>1100ml</td><td>進 380</td><td>0.35/ml</td></tr>
+              <tr data-cat="wash"><td>Napla 深層淨化洗髮精補充包</td><td>4000ml</td><td>進 1,500</td><td class="highlight">0.38/ml</td></tr>
+              <tr data-cat="wash"><td>威傑士 ID絮語-初綻／森語-木息</td><td>1000ml</td><td>進 400</td><td>0.40/ml</td></tr>
+              <tr data-cat="wash"><td>Napla 純淨頭皮洗髮精</td><td>4L</td><td>進 1,600</td><td>0.40/ml</td></tr>
+              <tr data-cat="wash"><td>Napla 深層淨化洗髮精</td><td>1000ml</td><td>進 420</td><td>0.42/ml</td></tr>
+              <tr data-cat="wash"><td>威傑士 S5山茶花洗髮精（環保包）</td><td>1000ml</td><td>進 425</td><td>0.43/ml</td></tr>
+              <tr data-cat="wash"><td>NUVAIR 燙染修護洗髮露</td><td>4000ml</td><td>標 1,800</td><td>0.45/ml (待確認)</td></tr>
+              <tr data-cat="wash"><td>Napla 芮菈 CMC 洗髮精補充包(4包)</td><td>4000ml</td><td>進 2,100</td><td>0.53/ml</td></tr>
+              <tr data-cat="wash"><td>NUVAIR 頭皮洗髮露</td><td>4000ml</td><td>標 2,380</td><td>0.60/ml (待確認)</td></tr>
+              <tr data-cat="wash"><td>Napla CMC 柔潤洗髮精</td><td>1000ml</td><td>進 640</td><td>0.64/ml</td></tr>
+              <tr data-cat="wash"><td>NUVAIR 深層全效洗髮露</td><td>4000ml</td><td>標 2,930</td><td>0.73/ml (待確認)</td></tr>
+              <tr data-cat="wash"><td>soüflé 職業用髮浴（青柚/森林/橙粹）</td><td>1L / 4L</td><td>進 750 / 3,000</td><td>0.75/ml ⭐香味</td></tr>
+              <tr data-cat="wash"><td>哥德式 Jemile Fran 洗髮精</td><td>2500ml</td><td>沙龍 2,100</td><td>0.84/ml</td></tr>
+              <tr data-cat="wash"><td>哥德式 GL／恆羽洗髮精</td><td>1800ml</td><td>沙龍 1,700</td><td>0.94/ml</td></tr>
+              <tr data-cat="wash"><td>Napla 柯雅 HB 洗髮精補充包</td><td>1200ml</td><td>進 1,150</td><td>0.96/ml</td></tr>
+              <tr data-cat="wash"><td>肯威 KEUNE 洗髮精</td><td>1000ml</td><td>進 1,200–1,300</td><td>1.20–1.30/ml</td></tr>
+              <tr data-cat="wash"><td>哥德式 CRONNA 玫瑰洗髮精</td><td>1800ml</td><td>沙龍 2,300</td><td>1.28/ml</td></tr>
+              <tr data-cat="wash"><td>哥德式 PJOLI 洗髮精</td><td>1000ml</td><td>沙龍 1,600–1,700</td><td>1.60–1.70/ml</td></tr>
+
+              <!-- 洗：零售小包裝 -->
+              <tr data-cat="wash"><td>威傑士 洗髮精（MS/RR/CR/AVANSS）</td><td>500ml</td><td>進 250</td><td>0.50/ml (零售未標)</td></tr>
+              <tr data-cat="wash"><td>威傑士 洗髮精（葡萄柚/山櫻花/薄荷）</td><td>1000ml</td><td>進 650</td><td>0.65/ml (零售未標)</td></tr>
+              <tr data-cat="wash"><td>NUVAIR 洗髮露（燙染/頭皮/深層）</td><td>400ml</td><td>標 340–490</td><td>基準未確認</td></tr>
+              <tr data-cat="wash"><td>soüflé 髮浴（青柚/森林/橙粹）</td><td>100/500/980ml</td><td>零 320/1200/1800</td><td class="highlight">進 160/600/900 (50%)</td></tr>
+              <tr data-cat="wash"><td>Napla 柯雅 HB 洗髮精</td><td>300ml</td><td>零 880 / 進 440</td><td>毛利 50%</td></tr>
+              <tr data-cat="wash"><td>Napla 炫彩洗髮精</td><td>320ml</td><td>零 920 / 進 460</td><td>毛利 50%</td></tr>
+              <tr data-cat="wash"><td>肯威 KEUNE 洗髮精</td><td>300ml</td><td>零 920–1,180</td><td>進 460–590</td></tr>
+              <tr data-cat="wash"><td>萊肯 煥色洗</td><td>兩規格</td><td>進 490 / 1,100</td><td>漂後矯色主力</td></tr>
+              <tr data-cat="wash"><td>Napla N.乳油木洗髮精</td><td>300ml</td><td>零 1,100 / 進 550</td><td>毛利 50%</td></tr>
+              <tr data-cat="wash"><td>哥德式 GL／Jemile Fran 洗髮精</td><td>500ml</td><td>零 1,700 / 進 850</td><td>毛利 50%</td></tr>
+              <tr data-cat="wash"><td>哥德式 恆羽／CRONNA 洗髮精</td><td>500/360ml</td><td>零 1,800 / 進 900</td><td>毛利 50%</td></tr>
+              <tr data-cat="wash"><td>哥德式 PJOLI 洗髮精</td><td>500ml</td><td>零 2,000 / 進 1,000</td><td>毛利 50%</td></tr>
+              <tr data-cat="wash"><td>京喚羽 淨露（喚羽/輕/金）</td><td>400ml</td><td>標 2,200–2,700</td><td>基準未確認</td></tr>
+
+              <!-- 護：店內大包裝 -->
+              <tr data-cat="care"><td>Napla CMC 護髮膜補充包（一箱4包）</td><td>4000g</td><td>進 2,100</td><td class="highlight">0.53/g</td></tr>
+              <tr data-cat="care"><td>Napla CMC 柔潤髮膜</td><td>1000g</td><td>進 640</td><td>0.64/g</td></tr>
+              <tr data-cat="care"><td>NUVAIR 晨語修護乳</td><td>4000ml</td><td>標 2,600</td><td>0.65/ml (待確認)</td></tr>
+              <tr data-cat="care"><td>NUVAIR 靜林森語髮膜</td><td>4000ml</td><td>標 3,320</td><td>0.83/ml (待確認)</td></tr>
+              <tr data-cat="care"><td>哥德式 Jemile Fran 護髮素</td><td>2500g</td><td>沙龍 2,300</td><td>0.92/g</td></tr>
+              <tr data-cat="care"><td>soüflé 護髮素補充包（玫瑰/雪松）</td><td>1000ml</td><td>進 1,000</td><td>1.00/ml ⭐香味</td></tr>
+              <tr data-cat="care"><td>哥德式 GL／恆羽護髮素</td><td>1800ml</td><td>沙龍 1,900</td><td>1.06/ml</td></tr>
+              <tr data-cat="care"><td>肯威 KEUNE 護髮素</td><td>1000ml</td><td>進 1,350–1,400</td><td>1.35–1.40/ml</td></tr>
+              <tr data-cat="care"><td>Napla 柯雅 HB 護髮乳補充包</td><td>1200g</td><td>進 1,700</td><td>1.42/g</td></tr>
+
+              <!-- 護：居家零售與免沖 -->
+              <tr data-cat="care"><td>NUVAIR 修護乳／髮膜／修護霜</td><td>400ml</td><td>標 490–600</td><td>基準未確認</td></tr>
+              <tr data-cat="care"><td>Napla N.織居家護髮</td><td>15g×4</td><td>零 480 / 進 240</td><td>毛利 50%</td></tr>
+              <tr data-cat="care"><td>soüflé 護髮素（玫瑰/雪松）</td><td>100/500/980ml</td><td>零 360/1400/2200</td><td>進 180/700/1100</td></tr>
+              <tr data-cat="care"><td>Napla iM 居家髮膜 α/β</td><td>200g</td><td>零 880 / 進 440</td><td>毛利 50%</td></tr>
+              <tr data-cat="care"><td>Napla 炫彩護髮乳</td><td>300g</td><td>零 920 / 進 460</td><td>毛利 50%</td></tr>
+              <tr data-cat="care"><td>Napla 柯雅 HB 護髮乳</td><td>250g</td><td>零 1,050 / 進 525</td><td>毛利 50%</td></tr>
+              <tr data-cat="care"><td>肯威 KEUNE 護髮素 / 極護膜</td><td>200–250ml</td><td>零 1,020–1,800</td><td>進 510–900</td></tr>
+              <tr data-cat="care"><td>萊肯 煥色護／冰鎮舒緩霜</td><td>兩規格</td><td>進 500 / 1,300</td><td>—</td></tr>
+              <tr data-cat="care"><td>soüflé 極萃修護髮膜（午夜伯爵）</td><td>500ml</td><td>零 2,000 / 進 1,000</td><td>毛利 50%</td></tr>
+              <tr data-cat="care"><td>哥德式 Jemile Fran / GL / 恆羽</td><td>500g/ml</td><td>零 1,800–2,100</td><td>沙龍 900–1,050</td></tr>
+              <tr data-cat="care"><td>免沖油：soüflé 純萃雙重修護髮妝</td><td>50 / 200ml</td><td>零 520 / 980</td><td>進 260 / 490</td></tr>
+              <tr data-cat="care"><td>免沖油：Napla 滋養油 / 哥德式生命果油</td><td>150g / 120g</td><td>零 1,050 / 1,200</td><td>進 525 / 600</td></tr>
+              <tr data-cat="care"><td>京喚羽 凝脂 400g / 精華 100ml</td><td>400g / 100ml</td><td>標 2200–2700 / 1700–1900</td><td>基準未確認</td></tr>
+
+              <!-- 護：沙龍系統療程 -->
+              <tr data-cat="care"><td>Napla iM 上質修護法（Repair Method）</td><td>0/1/2α/2β劑</td><td>進 560–900 / 瓶</td><td>日系高 CP 系統</td></tr>
+              <tr data-cat="care"><td>哥德式 CRONNA 染後護髮</td><td>1/2號 600g</td><td>沙龍各 700</td><td>3號 36g 150</td></tr>
+              <tr data-cat="care"><td>哥德式 新・柔漾／恆羽護髮</td><td>600g/劑</td><td>1/3劑 800–850</td><td>2st 1,200 / 4st 1,500</td></tr>
+              <tr data-cat="care"><td>哥德式 MyForce 5G / PJOLI 護髮</td><td>每劑 600g</td><td>沙龍 800 / 1,250</td><td>生技/漂控 1300–1900</td></tr>
+              <tr data-cat="care"><td>Napla iM 鉑金頂級 3+1</td><td>1-3劑組合</td><td>組合進 4,400</td><td>單劑 800–1,800</td></tr>
+              <tr data-cat="care"><td>Napla N.織鏈鍵重塑</td><td>1-4劑組合</td><td>組合進 8,800</td><td>1劑1000 / 2,3劑各2400</td></tr>
+              <tr data-cat="care"><td>京喚羽系統 / 霧序 5段結構護</td><td>全套療程</td><td>未報價</td><td>霧序滿 3,000 免運</td></tr>
+
+              <!-- 染：染膏與雙氧漂粉 -->
+              <tr data-cat="dye"><td>Napla NASEED 實萃染髮劑</td><td>80g</td><td>進 155</td><td class="highlight">1.94/g</td></tr>
+              <tr data-cat="dye"><td>Napla N.REFLET 幻鏡染髮劑</td><td>80g</td><td>進 175</td><td>2.19/g</td></tr>
+              <tr data-cat="dye"><td>威傑士 染膏</td><td>100ml</td><td>進 199</td><td>1.99/ml</td></tr>
+              <tr data-cat="dye"><td>哥德式 ORDEVE 喚采/晶采/Addicthy</td><td>80g</td><td>沙龍 195</td><td>2.44/g</td></tr>
+              <tr data-cat="dye"><td>哥德式 ENOG 鹽基性染膏</td><td>400g</td><td>沙龍 1,200</td><td>3.00/g</td></tr>
+              <tr data-cat="dye"><td>萊肯 Collage／Gloss 染膏</td><td>60ml</td><td>進 185</td><td>3.08/ml</td></tr>
+              <tr data-cat="dye"><td>萊肯 K.blonde 矯色膏／濃郁染膏</td><td>—</td><td>進 200 / 250</td><td>—</td></tr>
+              <tr data-cat="dye"><td>雙氧乳：威傑士 / 萊肯 / Napla / 哥德式</td><td>1000ml</td><td>進 250 / 300 / 340 / 390</td><td class="highlight">威傑士 0.25/ml 最低</td></tr>
+              <tr data-cat="dye"><td>漂粉：威傑士 ZERO 藍漂 / 白紫漂</td><td>500g</td><td>進 600 / 800</td><td class="highlight">藍漂 1.20/g 最低</td></tr>
+              <tr data-cat="dye"><td>漂粉：萊肯 / Napla N. / 哥德式</td><td>500g</td><td>進 900 / 950 / 1,100–1,200</td><td>萊肯玻尿酸 1,150</td></tr>
+              <tr data-cat="dye"><td>隔離/去色：哥德式防護噴霧 / 萊肯隔離</td><td>170g / —</td><td>沙龍 320 / 進 540</td><td>哥德式矯色髮膜 1,300</td></tr>
+
+              <!-- 燙：一劑二劑與輔助 -->
+              <tr data-cat="perm"><td>Cloud M 二劑（水狀/乳狀/溴酸鈉）</td><td>1000ml</td><td>進 175 (暫算)</td><td>0.18/ml</td></tr>
+              <tr data-cat="perm"><td>Cloud M 溫塑燙一劑（抗拒/正常/受損）</td><td>1000ml</td><td>進 275 (暫算)</td><td>0.28/ml</td></tr>
+              <tr data-cat="perm"><td>Cloud M 冷塑燙一劑</td><td>500ml</td><td>進 175 (暫算)</td><td>0.35/ml</td></tr>
+              <tr data-cat="perm"><td>歐式特 溫塑一劑 N1（抗拒）/ D1（受損）</td><td>1000ml</td><td>進 450</td><td class="highlight">0.45/ml (已確認最低)</td></tr>
+              <tr data-cat="perm"><td>DEMI 冷燙一劑 T100 / CT80</td><td>400ml</td><td>進 200 (暫算)</td><td>0.50/ml</td></tr>
+              <tr data-cat="perm"><td>DEMI 熱塑燙一劑 TC / TJ</td><td>400ml</td><td>進 250 (暫算)</td><td>0.63/ml</td></tr>
+              <tr data-cat="perm"><td>歐式特 冷燙 CYS GO-Q 一劑 / 二劑</td><td>500ml</td><td>進 400 / 350</td><td>0.80 / 0.70/ml</td></tr>
+              <tr data-cat="perm"><td>Napla 芙蘿拉花漾燙 一劑 / 二劑</td><td>400ml</td><td>進 350 / 200</td><td>0.88 / 0.50/ml</td></tr>
+              <tr data-cat="perm"><td>Napla ut-et 美妝塑型液 / 塑型霜一劑</td><td>500ml/g</td><td>進 480 / 500</td><td>0.96 / 1.00/ml</td></tr>
+              <tr data-cat="perm"><td>哥德式 冷燙 DC TG／PJ 一、二劑</td><td>400–800ml</td><td>沙龍 400–450</td><td>約 1.00/ml</td></tr>
+              <tr data-cat="perm"><td>Napla 縮毛矯正一劑 ut-et / 琺芙森</td><td>400g</td><td>進 440 / 420</td><td>1.10 / 1.05/g</td></tr>
+              <tr data-cat="perm"><td>歐式特 溫塑 UT7.0 / UT5.0（漂燙髮）</td><td>500ml</td><td>進 550 / 600</td><td>1.10 / 1.20/ml</td></tr>
+              <tr data-cat="perm"><td>哥德式 閃亮/水鑽光溫塑燙一劑</td><td>400g</td><td>沙龍 500</td><td>1.25/g</td></tr>
+              <tr data-cat="perm"><td>哥德式 韓國水光燙一劑</td><td>400ml</td><td>沙龍 600–700</td><td>1.50–1.75/ml</td></tr>
+              <tr data-cat="perm"><td>輔助：歐式特二劑 N2/D2 / 鏈鍵還原劑</td><td>1000ml</td><td>進 380 / 1,300</td><td>UT H2O2 500ml 400</td></tr>
+              <tr data-cat="perm"><td>輔助：DEMI BF平衡液 / 還原清除劑</td><td>1000/1100ml</td><td>進 600 / 650</td><td>Cloud M平衡劑 175</td></tr>
+              <tr data-cat="perm"><td>輔助：哥德式降鹼劑 / 水光CMC角蛋白</td><td>400g / 500ml</td><td>沙龍 650 / 1350–1650</td><td>水光二劑 400ml 400</td></tr>
+
+              <!-- 頭皮與造型 -->
+              <tr data-cat="scalp"><td>soüflé 抒緩菁露 / 沁涼噴霧</td><td>200ml</td><td>零 1,180 / 進 590</td><td>薰衣草 / 迷霧薄荷</td></tr>
+              <tr data-cat="scalp"><td>Napla 柯雅草本隔離乳霜 / N.噴霧</td><td>180g / —</td><td>進 500 / 320</td><td>系統進價</td></tr>
+              <tr data-cat="scalp"><td>威傑士 Purification 組合（洗+調理液）</td><td>500+120ml</td><td>零 999</td><td>進價待補</td></tr>
+              <tr data-cat="scalp"><td>NUVAIR 精粹液 / 前導液</td><td>100 / 180ml</td><td>標 840 / 750</td><td>基準未確認</td></tr>
+              <tr data-cat="scalp"><td>肯威頭皮菁萃 / 哥德式 QC清涼劑</td><td>—</td><td>進 840–990 / 沙龍 400</td><td>QC 零售 800</td></tr>
+              <tr data-cat="scalp"><td>哥德式 慕斯 / 髮蠟</td><td>—</td><td>沙龍 300 / 400–450</td><td>—</td></tr>
+              <tr data-cat="scalp"><td>DEMI 造型乳 / 噴霧</td><td>—</td><td>進 340–490</td><td>—</td></tr>
+              <tr data-cat="scalp"><td>Napla 髮蠟 45g / 慕斯 200g / 果油 150ml</td><td>—</td><td>進 410 / 340 / 600</td><td>肯威記憶乳 880</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    const q = document.getElementById('q');
-    const cat = document.getElementById('cat');
-    const panels = [...document.querySelectorAll('main .panel[data-cat]')];
+  <footer>
+    髮生好室 Good Hair Day｜選品與定價討論板（2026-12-25 完整版）<br />
+    註：數據源自 2026-12-17 匯總與 2026-12-25 最新系統進價核對；京喚羽系統報價、NUVAIR 基準與威傑士護髮/藥水頁待補。
+  </footer>
 
-    function filterRows() {
-      const term = q.value.trim().toLowerCase();
-      const selectedCat = cat.value;
-      panels.forEach(panel => {
-        const matchCat = selectedCat === 'all' || panel.dataset.cat === selectedCat;
-        const rows = [...panel.querySelectorAll('tbody tr')];
-        let visibleCount = 0;
-        rows.forEach(tr => {
-          const hit = !term || tr.textContent.toLowerCase().includes(term);
-          tr.style.display = hit ? '' : 'none';
-          if (hit) visibleCount++;
-        });
-        panel.style.display = matchCat && visibleCount > 0 ? '' : 'none';
+  <script>
+    // 1. 置頂快速跳轉列 active 狀態同步
+    const pillLinks = [...document.querySelectorAll('.pill-link')];
+    const sections = pillLinks.map(a => document.querySelector(a.getAttribute('href')));
+
+    pillLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        pillLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
       });
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 130;
+      let activeIdx = 0;
+      sections.forEach((sec, idx) => {
+        if (sec && sec.offsetTop <= y) activeIdx = idx;
+      });
+      pillLinks.forEach((l, idx) => l.classList.toggle('active', idx === activeIdx));
+    }, { passive: true });
+
+    // 2. 互動式毛利試算器
+    const preset = document.getElementById('preset');
+    const priceIn = document.getElementById('calc-price');
+    const costIn = document.getElementById('calc-cost');
+    const resProfit = document.getElementById('res-profit');
+    const resMargin = document.getElementById('res-margin');
+    const resRatio = document.getElementById('res-ratio');
+
+    function updateCalc() {
+      const p = parseFloat(priceIn.value) || 0;
+      const c = parseFloat(costIn.value) || 0;
+      const profit = p - c;
+      const margin = p > 0 ? (profit / p) * 100 : 0;
+      const ratio = p > 0 ? (c / p) * 100 : 0;
+      resProfit.textContent = '$' + profit.toLocaleString('en-US');
+      resMargin.textContent = margin.toFixed(1) + '%';
+      resRatio.textContent = ratio.toFixed(1) + '%';
     }
-    q.addEventListener('input', filterRows);
-    cat.addEventListener('change', filterRows);
+    preset.addEventListener('change', () => {
+      const [p, c] = preset.value.split(',');
+      priceIn.value = p;
+      costIn.value = c;
+      updateCalc();
+    });
+    priceIn.addEventListener('input', updateCalc);
+    costIn.addEventListener('input', updateCalc);
+    updateCalc();
+
+    // 3. 完整比價總表：分類頁籤 + 即時搜尋
+    const catTabBtns = [...document.querySelectorAll('.cat-tab-btn')];
+    const q = document.getElementById('q');
+    const rows = [...document.querySelectorAll('#detail-body tr')];
+    const resultCount = document.getElementById('result-count');
+    let activeCat = 'all';
+
+    catTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catTabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        filterTable();
+      });
+    });
+
+    function filterTable() {
+      const term = q.value.trim().toLowerCase();
+      let count = 0;
+      rows.forEach(tr => {
+        const matchCat = activeCat === 'all' || tr.dataset.cat === activeCat;
+        const matchText = !term || tr.textContent.toLowerCase().includes(term);
+        const show = matchCat && matchText;
+        tr.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+      resultCount.textContent = '目前顯示 ' + count + ' 筆明細';
+    }
+    q.addEventListener('input', filterTable);
+    filterTable();
   </script>
 </body>
 </html>
